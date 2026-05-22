@@ -1,0 +1,91 @@
+FirstName  LastName  BranchName               ApptDate           
+---------  --------  -----------------------  -------------------
+John       Doe       City Central Hospital    2026-06-01 09:00:00
+Jane       Smith     City Central Hospital    2026-06-01 10:00:00
+Michael    Johnson   Eastside Medical Clinic  2026-06-01 11:30:00
+Emily      Davis     City Central Hospital    2026-06-02 09:15:00
+William    Wilson    Eastside Medical Clinic  2026-06-02 14:00:00
+Olivia     Taylor    City Central Hospital    2026-06-03 10:00:00
+James      Anderson  City Central Hospital    2026-06-03 11:00:00
+Sophia     Thomas    Eastside Medical Clinic  2026-06-03 15:30:00
+Robert     Moore     City Central Hospital    2026-06-04 09:00:00
+Isabella   Jackson   Eastside Medical Clinic  2026-06-04 11:00:00
+David      Martin    City Central Hospital    2026-06-05 13:00:00
+Mia        Thompson  City Central Hospital    2026-06-05 14:00:00
+Chris      Garcia    Eastside Medical Clinic  2026-06-06 10:30:00
+Charlotte  Martinez  City Central Hospital    2026-06-06 11:30:00
+Thomas     Robinson  Eastside Medical Clinic  2026-06-07 09:00:00
+John       Doe       Eastside Medical Clinic  2026-06-10 10:00:00
+Jane       Smith     City Central Hospital    2026-06-10 11:00:00
+Michael    Johnson   City Central Hospital    2026-06-11 09:00:00
+Emily      Davis     City Central Hospital    2026-06-11 14:00:00
+William    Wilson    Eastside Medical Clinic  2026-06-12 10:00:00
+
+
+DoctorName       Specialization        AppointmentCount
+---------------  --------------------  ----------------
+Dr. Alice Smith  General Practitioner  5               
+Dr. Bob Jones    Cardiologist          5               
+Dr. Carol White  Pediatrician          4               
+Dr. David Brown  Cardiologist          3               
+Dr. Eve Green    General Practitioner  3     
+
+
+BranchName                 TotalRevenue
+-------------------------  ------------
+City Central Hospital      39.5        
+Eastside Medical Clinic    45          
+West Valley Health Center  20          
+
+
+BranchName                 MedicineName  Quantity
+-------------------------  ------------  --------
+Eastside Medical Clinic    Atorvastatin  100     
+West Valley Health Center  Salbutamol    120     
+Eastside Medical Clinic    Azithromycin  80      
+
+
+FirstName  LastName  Diagnosis    Treatment                              RecordDate           DoctorName     
+---------  --------  -----------  -------------------------------------  -------------------  ---------------
+Jane       Smith     Common Cold  Rest and hydration, Paracetamol 500mg  2026-05-12 21:02:01  Dr. Alice Smith
+
+
+UserRole    AverageSalary
+----------  -------------
+Admin       60000.0      
+Doctor      124000.0     
+Nurse       69000.0      
+Pharmacist  83500.0      
+
+
+BranchName                 Location               
+-------------------------  -----------------------
+West Valley Health Center  West Valley, Metropolis
+
+
+MedicineName  Category        UnitPrice
+------------  --------------  ---------
+Azithromycin  Antibiotic      25       
+Atorvastatin  Cholesterol     20       
+Salbutamol    Bronchodilator  18       
+
+
+BranchName               PatientsTreated
+-----------------------  ---------------
+City Central Hospital    3              
+Eastside Medical Clinic  2              
+
+
+MedicineName  BranchName                 ExpiryDate
+------------  -------------------------  ----------
+Paracetamol   City Central Hospital      2027-12-31
+Amoxicillin   City Central Hospital      2027-06-30
+Ibuprofen     City Central Hospital      2027-09-30
+Lisinopril    Eastside Medical Clinic    2028-01-15
+Atorvastatin  Eastside Medical Clinic    2027-11-20
+Omeprazole    Eastside Medical Clinic    2028-03-10
+Paracetamol   West Valley Health Center  2027-12-31
+Metformin     West Valley Health Center  2027-08-15
+Salbutamol    West Valley Health Center  2027-12-01
+Cetirizine    City Central Hospital      2027-05-20
+Azithromycin  Eastside Medical Clinic    2027-10-10

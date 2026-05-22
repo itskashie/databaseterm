@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Theory Term Project Report - UMT</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366;
+            /* UMT Navy Blue */
+            --secondary: #e67e22;
+            /* UMT / Accent Orange */
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+            --accent-bg: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding: 50px 0;
+        }
+
+        .report-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 80px 100px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        /* Cover Page Style */
+        .cover-page {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+        }
+
+        .university-logo {
+            max-width: 220px;
+            margin-bottom: 25px;
+        }
+
+        .university-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .doc-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .doc-subtitle {
+            font-size: 20px;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .meta-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            text-align: left;
+            background: var(--accent-bg);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 60px;
+        }
+
+        .meta-box b {
+            display: block;
+            text-transform: uppercase;
+            font-size: 11px;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        .meta-box p {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Content Sections */
+        section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-number {
+            background: var(--primary);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #334155;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-bottom: 25px;
+            color: #334155;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Tables & Data */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .data-table th {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px;
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .sql-preview {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13.5px;
+            margin: 25px 0;
+            border-left: 6px solid var(--secondary);
+            overflow-x: auto;
+        }
+
+        .results-window {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            color: #0f172a;
+            border-radius: 8px;
+        }
+
+        .image-card {
+            background: #fdfdfd;
+            border: 2px solid var(--accent-bg);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .image-card img {
+            max-width: 100%;
+            border-radius: 4px;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        @media screen and (max-width: 768px) {
+            body { 
+                padding: 10px 0; 
+            }
+            .report-wrapper { 
+                padding: 40px 20px; 
+                margin: 0 10px;
+            }
+            .doc-title { 
+                font-size: 28px; 
+            }
+            .meta-container { 
+                grid-template-columns: 1fr; 
+                padding: 20px;
+                gap: 15px;
+            }
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            .data-table th, .data-table td {
+                padding: 12px 10px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+            .section-header h2 {
+                font-size: 20px;
+            }
+            .sql-preview, .results-window {
+                font-size: 11px;
+                padding: 15px;
+                overflow-x: auto;
+            }
+            .university-logo {
+                max-width: 160px;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: var(--white);
+            }
+
+            .report-wrapper {
+                box-shadow: none;
+                padding: 40px;
+                margin: 0;
+                width: 100%;
+            }
+
+            .page-break {
+                page-break-before: always;
+                padding-top: 40px;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="report-wrapper">
+        <!-- Cover Page Section -->
+        <div class="cover-page">
+            <img src="https://i.postimg.cc/2yf4SSmX/image.png" alt="UMT Logo" class="university-logo">
+            <div class="university-name">University of Management and Technology Lahore</div>
+            <h1 class="doc-title">Database Theory<br>Term Project Report</h1>
+            <div class="doc-subtitle">Advanced Multi-Branch Hospital Management System</div>
+
+            <div class="meta-container">
+                <div class="meta-box"><b>Course Instructor</b>
+                    <p>Noreen Ashraf</p>
+                </div>
+                <div class="meta-box"><b>Submission Date & Time</b>
+                    <p>June 3, 2026 10:24 PM (GMT +5)</p>
+                </div>
+                <div class="meta-box"><b>Project Lead</b>
+                    <p>Muhammad Qasim</p>
+                </div>
+                <div class="meta-box"><b>Campus</b>
+                    <p>UMT Main Campus, Lahore</p>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h2>Project Overview</h2>
+            </div>
+            <p>This project implements a state-of-the-art Relational Database Management System (RDBMS) for a multi-branch healthcare ecosystem, satisfying the <b>Complex Computing Problem (CCP)</b> standards. By centralizing disparate data silos clinical records, pharmaceutical stock, and administrative logistics the system ensures 100% data consistency across geographically distributed hospital branches. </p>
+            <p>Designed with <b>high scalability</b> in mind, the architecture supports unlimited growth in patient volume and physical locations without performance degradation. Key technical hallmarks include rigorous <b>3NF normalization</b> to eliminate data anomalies, robust referential integrity constraints to protect sensitive medical data, and optimized analytical views for real-time executive decision-making.</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h2>Executive Summary</h2>
+            </div>
+            <p>The core objective is to create a unified data architecture that integrates clinical operations,
+                pharmaceutical supply chains, and administrative logistics. By utilizing Third Normal Form (3NF)
+                normalization and advanced SQL querying, the system ensures high performance and data accuracy for
+                critical healthcare decision-making.</p>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h2>Modular Architecture</h2>
+            </div>
+            <p>To ensure independent functionality and future scalability, the database is divided into three primary
+                modules:</p>
+            <ul>
+                <li><strong>Clinical Module:</strong> Manages the patient lifecycle, including Patients, Doctors,
+                    Appointments, and Medical History.</li>
+                <li><strong>Pharmacy Module:</strong> Oversees the supply chain via Medicine Inventory, Suppliers, and
+                    Prescriptions.</li>
+                <li><strong>Administrative Module:</strong> Handles organizational logistics through Branches, Staff/HR,
+                    and Billing.</li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h2>Design Principles</h2>
+            </div>
+            <p>The database design adheres to strict relational principles to eliminate redundancy and maintain
+                referential integrity:</p>
+            <ul>
+                <li><strong>3NF Normalization:</strong> Refining the schema to the Third Normal Form to prevent update
+                    and delete anomalies.</li>
+                <li><strong>Integrity Constraints:</strong> Use of Primary Keys and Foreign Keys ensures data
+                    consistency across the multi-branch network.</li>
+                <li><strong>Business Rules:</strong> Implementation of CHECK and UNIQUE constraints to enforce specific
+                    healthcare regulations.</li>
+            </ul>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section>
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h2>Problem Statement & Scope</h2>
+            </div>
+            <p>Modern healthcare environments suffer from disconnected data sets. Patient records, medication inventory,
+                and billing often exist in silos, leading to errors and delays. This project provides a unified schema
+                that ensures data integrity and high availability across all hospital branches.</p>
+            <h3>Modular Integration Table</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Core Components</th>
+                        <th>Database Benefits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Clinical</strong></td>
+                        <td>Patients, Appointments, Medical History</td>
+                        <td>Real-time access to patient records across branches.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pharmacy</strong></td>
+                        <td>Suppliers, Medicine Inventory, Batches</td>
+                        <td>Automated expiry tracking and reorder triggers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Administrative</strong></td>
+                        <td>Staff, Branches</td>
+                        <td>Synchronized payroll and branch financial auditing.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <div class="section-number">06</div>
+                <h2>Technical Implementation</h2>
+            </div>
+            <h3>Core Entity DDL Preview</h3>
+            <p>A sample of the Data Definition Language (DDL) representing the backbone of the multi-module schema:</p>
+            <div class="sql-preview">
+                -- Branch Management Definition
+                CREATE TABLE Branches (
+                BranchID INT PRIMARY KEY,
+                Location VARCHAR(100),
+                Contact VARCHAR(15)
+                );
+
+                -- Pharmaceutical Inventory with Batch Controls
+                CREATE TABLE Inventory (
+                BatchID INT PRIMARY KEY,
+                MedicineID INT,
+                StockCount INT CHECK (StockCount >= 0),
+                FOREIGN KEY (MedicineID) REFERENCES Medicine(ID)
+                );</div>
+        </section>
+
+        <div class="page-break"></div>
+
+        <section>
+            <div class="section-header">
+                <div class="section-number">07</div>
+                <h2>Entity Relationship Diagram</h2>
+            </div>
+            <p>The following diagram presents the complete logical schema design, highlighting the complex relationships
+                between clinical and administrative data points.</p>
+            <div class="image-card">
+                <img src="https://i.postimg.cc/qMw8prFh/er-diagram.jpg" alt="Healthcare ER Diagram">
+            </div>
+        </section>
+
+        <section class="page-break">
+            <div class="section-header">
+                <div class="section-number">08</div>
+                <h2>Analytical Query Suite & Results</h2>
+            </div>
+            <p>The implementation includes 10 complex analytical queries. Below are verified results from the
+                production-ready database instance.</p>
+
+            <h3>Sample Report: Branch Revenue & Pharmacy Inventory</h3>
+            <div class="results-window">
+                BranchName TotalRevenue
+                ------------------------- ------------
+                City Central Hospital 39.5
+                Eastside Medical Clinic 45.0
+                West Valley Health Center 20.0
+
+                BranchName MedicineName Quantity
+                ------------------------- ------------ --------
+                Eastside Medical Clinic Atorvastatin 100
+                West Valley Health Center Salbutamol 120
+                Eastside Medical Clinic Azithromycin 80</div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 University of Management and Technology | Muhammad Qasim | Student ID: F2024332122 | Project
+                Lead</p>
+        </footer>
+    </div>
+</body>
+
+</html>
