@@ -1,204 +1,48 @@
--- Integrated Multi-Branch Healthcare and Pharmaceutical Management System
--- Final Project Submission SQL File
--- Contains: Schema Creation (DDL), Data Population (DML), and Analytical Queries
+-- Very Simple Hospital Database Setup
 
--- =========================================================================
--- PART 1: SCHEMA CREATION (DDL)
--- =========================================================================
-
--- Drop tables in reverse order of dependencies
-DROP TABLE IF EXISTS SaleItems;
-DROP TABLE IF EXISTS Sales;
-DROP TABLE IF EXISTS PharmacyInventory;
-DROP TABLE IF EXISTS Medicines;
-DROP TABLE IF EXISTS MedicalRecords;
+-- 1. Drop existing tables if they exist
 DROP TABLE IF EXISTS Appointments;
 DROP TABLE IF EXISTS Patients;
-DROP TABLE IF EXISTS Doctors;
-DROP TABLE IF EXISTS Staff;
-DROP TABLE IF EXISTS Departments;
 DROP TABLE IF EXISTS Branches;
 
+-- 2. Create simplified tables
 CREATE TABLE Branches (
     BranchID SERIAL PRIMARY KEY,
-    BranchName VARCHAR(100) NOT NULL,
-    Location VARCHAR(255),
-    ContactNumber VARCHAR(20)
-);
-
-CREATE TABLE Departments (
-    DeptID SERIAL PRIMARY KEY,
-    DeptName VARCHAR(100) NOT NULL,
-    BranchID INT REFERENCES Branches(BranchID) ON DELETE CASCADE
-);
-
-CREATE TABLE Staff (
-    StaffID SERIAL PRIMARY KEY,
-    FullName VARCHAR(150) NOT NULL,
-    UserRole VARCHAR(50) CHECK (UserRole IN ('Doctor', 'Nurse', 'Admin', 'Pharmacist')),
-    Salary DECIMAL(10, 2),
-    ContactInfo VARCHAR(255),
-    DeptID INT REFERENCES Departments(DeptID) ON DELETE SET NULL
-);
-
-CREATE TABLE Doctors (
-    DoctorID INT PRIMARY KEY REFERENCES Staff(StaffID) ON DELETE CASCADE,
-    Specialization VARCHAR(100),
-    LicenseNumber VARCHAR(50) UNIQUE NOT NULL
+    BranchName VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Patients (
     PatientID SERIAL PRIMARY KEY,
-    FirstName VARCHAR(100) NOT NULL,
-    LastName VARCHAR(100) NOT NULL,
-    DOB DATE NOT NULL,
-    Gender VARCHAR(10) CHECK (Gender IN ('Male', 'Female', 'Other')),
-    HomeAddress VARCHAR(255),
-    EmergencyContact VARCHAR(20)
+    FullName VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Appointments (
     ApptID SERIAL PRIMARY KEY,
-    PatientID INT REFERENCES Patients(PatientID) ON DELETE CASCADE,
-    DoctorID INT REFERENCES Doctors(DoctorID) ON DELETE SET NULL,
-    BranchID INT REFERENCES Branches(BranchID) ON DELETE CASCADE,
-    ApptDate TIMESTAMP NOT NULL,
-    ApptStatus VARCHAR(20) DEFAULT 'Scheduled' CHECK (ApptStatus IN ('Scheduled', 'Completed', 'Cancelled'))
+    PatientID INT REFERENCES Patients(PatientID),
+    BranchID INT REFERENCES Branches(BranchID),
+    ApptDate TIMESTAMP NOT NULL
 );
 
-CREATE TABLE MedicalRecords (
-    RecordID SERIAL PRIMARY KEY,
-    PatientID INT REFERENCES Patients(PatientID) ON DELETE CASCADE,
-    DoctorID INT REFERENCES Doctors(DoctorID) ON DELETE SET NULL,
-    Diagnosis TEXT,
-    Treatment TEXT,
-    RecordDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+-- 3. Insert some test data
+INSERT INTO Branches (BranchName) VALUES 
+('Central Hospital'), 
+('North Clinic');
 
-CREATE TABLE Medicines (
-    MedicineID SERIAL PRIMARY KEY,
-    MedicineName VARCHAR(150) NOT NULL,
-    Manufacturer VARCHAR(100),
-    Category VARCHAR(50),
-    UnitPrice DECIMAL(10, 2) NOT NULL
-);
+INSERT INTO Patients (FullName) VALUES 
+('Alice Smith'), 
+('Bob Jones');
 
-CREATE TABLE PharmacyInventory (
-    InventoryID SERIAL PRIMARY KEY,
-    BranchID INT REFERENCES Branches(BranchID) ON DELETE CASCADE,
-    MedicineID INT REFERENCES Medicines(MedicineID) ON DELETE CASCADE,
-    Quantity INT NOT NULL DEFAULT 0,
-    ExpiryDate DATE NOT NULL
-);
+INSERT INTO Appointments (PatientID, BranchID, ApptDate) VALUES 
+(1, 1, '2026-06-01 10:00:00'),
+(2, 2, '2026-06-02 14:00:00');
 
-CREATE TABLE Sales (
-    SaleID SERIAL PRIMARY KEY,
-    BranchID INT REFERENCES Branches(BranchID) ON DELETE CASCADE,
-    PatientID INT REFERENCES Patients(PatientID) ON DELETE SET NULL,
-    SaleDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    TotalAmount DECIMAL(12, 2) DEFAULT 0
-);
+-- 4. Simple Queries
 
-CREATE TABLE SaleItems (
-    ItemID SERIAL PRIMARY KEY,
-    SaleID INT REFERENCES Sales(SaleID) ON DELETE CASCADE,
-    MedicineID INT REFERENCES Medicines(MedicineID) ON DELETE CASCADE,
-    Quantity INT NOT NULL,
-    PricePerUnit DECIMAL(10, 2) NOT NULL
-);
+-- Query A: See all patients
+SELECT * FROM Patients;
 
--- =========================================================================
--- PART 2: DATA POPULATION (DML) - 50+ RECORDS
--- =========================================================================
-
-INSERT INTO Branches (BranchName, Location, ContactNumber) VALUES
-('City Central Hospital', 'Downtown, Cityville', '555-0101'),
-('Eastside Medical Clinic', 'Upper East, Cityville', '555-0102'),
-('West Valley Health Center', 'West Valley, Metropolis', '555-0103');
-
-INSERT INTO Departments (DeptName, BranchID) VALUES
-('General Medicine', 1), ('Pediatrics', 1), ('Cardiology', 2), ('Radiology', 2), ('Pharmacy', 3), ('Emergency', 3);
-
-INSERT INTO Staff (FullName, UserRole, Salary, ContactInfo, DeptID) VALUES
-('Dr. Alice Smith', 'Doctor', 120000.00, 'alice.smith@hospital.com', 1),
-('Dr. Bob Jones', 'Doctor', 135000.00, 'bob.jones@hospital.com', 3),
-('Dr. Carol White', 'Doctor', 110000.00, 'carol.white@hospital.com', 2),
-('Dr. David Brown', 'Doctor', 140000.00, 'david.brown@hospital.com', 3),
-('Dr. Eve Green', 'Doctor', 115000.00, 'eve.green@hospital.com', 1),
-('Frank Miller', 'Pharmacist', 85000.00, 'frank.pharmacist@hospital.com', 5),
-('Grace Lee', 'Nurse', 70000.00, 'grace.nurse@hospital.com', 1),
-('Hank Wilson', 'Admin', 60000.00, 'hank.admin@hospital.com', 2),
-('Ivy Chen', 'Pharmacist', 82000.00, 'ivy.pharmacist@hospital.com', 5),
-('Jack Taylor', 'Nurse', 68000.00, 'jack.nurse@hospital.com', 6);
-
-INSERT INTO Doctors (DoctorID, Specialization, LicenseNumber) VALUES
-(1, 'General Practitioner', 'MD-12345'), (2, 'Cardiologist', 'MD-23456'), (3, 'Pediatrician', 'MD-34567'), (4, 'Cardiologist', 'MD-45678'), (5, 'General Practitioner', 'MD-56789');
-
-INSERT INTO Patients (FirstName, LastName, DOB, Gender, HomeAddress, EmergencyContact) VALUES
-('John', 'Doe', '1985-05-15', 'Male', '123 Main St, Cityville', '555-9001'),
-('Jane', 'Smith', '1992-08-22', 'Female', '456 Elm St, Cityville', '555-9002'),
-('Michael', 'Johnson', '1978-01-10', 'Male', '789 Oak Ave, Metropolis', '555-9003'),
-('Emily', 'Davis', '2005-11-30', 'Female', '321 Pine Rd, Cityville', '555-9004'),
-('William', 'Wilson', '1960-04-05', 'Male', '654 Maple Ln, Metropolis', '555-9005'),
-('Olivia', 'Taylor', '1998-07-12', 'Female', '987 Cedar Blvd, Cityville', '555-9006'),
-('James', 'Anderson', '1982-09-25', 'Male', '147 Birch Way, Metropolis', '555-9007'),
-('Sophia', 'Thomas', '1990-12-01', 'Female', '258 Spruce Ct, Cityville', '555-9008'),
-('Robert', 'Moore', '1975-03-20', 'Male', '369 Walnut St, Metropolis', '555-9009'),
-('Isabella', 'Jackson', '2010-06-18', 'Female', '159 Cherry Dr, Cityville', '555-9010'),
-('David', 'Martin', '1988-02-14', 'Male', '753 Poplar Ave, Metropolis', '555-9011'),
-('Mia', 'Thompson', '1995-10-08', 'Female', '951 Willow Ln, Cityville', '555-9012'),
-('Chris', 'Garcia', '1980-05-30', 'Male', '357 Chestnut St, Metropolis', '555-9013'),
-('Charlotte', 'Martinez', '1965-08-03', 'Female', '153 Ash Rd, Cityville', '555-9014'),
-('Thomas', 'Robinson', '2000-12-25', 'Male', '751 Sequoia Dr, Metropolis', '555-9015');
-
-INSERT INTO Appointments (PatientID, DoctorID, BranchID, ApptDate, ApptStatus) VALUES
-(1, 1, 1, '2026-06-01 09:00:00', 'Scheduled'), (2, 1, 1, '2026-06-01 10:00:00', 'Completed'), (3, 2, 2, '2026-06-01 11:30:00', 'Completed');
-
-INSERT INTO MedicalRecords (PatientID, DoctorID, Diagnosis, Treatment) VALUES
-(2, 1, 'Common Cold', 'Rest and hydration, Paracetamol 500mg'), (3, 2, 'Hypertension', 'Lisinopril 10mg daily, low salt diet');
-
-INSERT INTO Medicines (MedicineName, Manufacturer, Category, UnitPrice) VALUES
-('Paracetamol', 'PharmaCorp', 'Analgesic', 5.50), ('Amoxicillin', 'BioHealth', 'Antibiotic', 12.00), ('Lisinopril', 'MediLine', 'Antihypertensive', 15.00), ('Metformin', 'GlycoFree', 'Antidiabetic', 10.00), ('Atorvastatin', 'HeartCare', 'Cholesterol', 20.00);
-
-INSERT INTO PharmacyInventory (BranchID, MedicineID, Quantity, ExpiryDate) VALUES
-(1, 1, 500, '2027-12-31'), (2, 3, 150, '2028-01-15'), (3, 4, 180, '2027-08-15');
-
-INSERT INTO Sales (BranchID, PatientID, SaleDate, TotalAmount) VALUES
-(1, 2, '2026-05-01 10:30:00', 11.00), (2, 3, '2026-05-02 12:00:00', 45.00);
-
-INSERT INTO SaleItems (SaleID, MedicineID, Quantity, PricePerUnit) VALUES
-(1, 1, 2, 5.50), (2, 3, 3, 15.00);
-
--- =========================================================================
--- PART 3: ANALYTICAL QUERIES (10+)
--- =========================================================================
-
--- Q1: Patients and Locations
-SELECT p.FirstName, b.BranchName, a.ApptDate FROM Patients p JOIN Appointments a ON p.PatientID = a.PatientID JOIN Branches b ON a.BranchID = b.BranchID;
-
--- Q2: Appts per Doctor
-SELECT s.FullName, COUNT(a.ApptID) FROM Staff s JOIN Doctors d ON s.StaffID = d.DoctorID LEFT JOIN Appointments a ON d.DoctorID = a.DoctorID GROUP BY s.FullName;
-
--- Q3: Revenue
-SELECT b.BranchName, SUM(s.TotalAmount) FROM Branches b LEFT JOIN Sales s ON b.BranchID = s.BranchID GROUP BY b.BranchName;
-
--- Q4: Low Stock
-SELECT m.MedicineName, pi.Quantity FROM PharmacyInventory pi JOIN Medicines m ON pi.MedicineID = m.MedicineID WHERE pi.Quantity < 150;
-
--- Q5: Unpurchased Completed Appts
-SELECT FirstName, LastName FROM Patients WHERE PatientID IN (SELECT PatientID FROM Appointments WHERE ApptStatus = 'Completed') AND PatientID NOT IN (SELECT PatientID FROM Sales WHERE PatientID IS NOT NULL);
-
--- Q6: Medical History
-SELECT mr.Diagnosis, mr.Treatment FROM MedicalRecords mr JOIN Patients p ON mr.PatientID = p.PatientID WHERE p.FirstName = 'Jane';
-
--- Q7: Avg Salary
-SELECT UserRole, AVG(Salary) FROM Staff GROUP BY UserRole;
-
--- Q8: Pharmacy Branches
-SELECT b.BranchName FROM Branches b JOIN Departments d ON b.BranchID = d.BranchID WHERE d.DeptName = 'Pharmacy';
-
--- Q9: Top Prices
-SELECT MedicineName, UnitPrice FROM Medicines ORDER BY UnitPrice DESC LIMIT 3;
-
--- Q10: Patients Treated
-SELECT b.BranchName, COUNT(DISTINCT mr.PatientID) FROM Branches b JOIN Appointments a ON b.BranchID = a.BranchID JOIN MedicalRecords mr ON a.PatientID = mr.PatientID GROUP BY b.BranchName;
+-- Query B: See all appointments with patient and branch names
+SELECT p.FullName, b.BranchName, a.ApptDate 
+FROM Appointments a
+JOIN Patients p ON a.PatientID = p.PatientID
+JOIN Branches b ON a.BranchID = b.BranchID;

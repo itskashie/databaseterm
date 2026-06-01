@@ -17,6 +17,8 @@ This project is an Integrated Multi-Branch Healthcare and Pharmaceutical Managem
 - **Complexity**: 10+ complex SQL queries including joins, aggregations, and subqueries.
 
 ## Project Structure
+- `student_tutorial.py`: A beginner-friendly script showing basic Python+SQLite interaction.
+- `docs/student_guide.md`: A gentle introduction to understanding the database logic.
 - `docs/`: Design documents, ER diagrams, and project report.
 - `sql/`: SQL scripts for schema creation and data insertion.
 - `queries/`: SQL scripts for reporting and data analysis.
