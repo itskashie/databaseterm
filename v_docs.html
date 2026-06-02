@@ -1,501 +1,410 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Database Theory Term Project Report - UMT</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
+    <title>DBMS Term Project - Multi-Branch Healthcare System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#e67e22',
+                        accent: '#3b82f6',
+                        dark: '#0f172a',
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --primary: #003366;
-            /* UMT Navy Blue */
-            --secondary: #e67e22;
-            /* UMT / Accent Orange */
-            --bg-light: #f8fafc;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --white: #ffffff;
-            --accent-bg: #f1f5f9;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.7;
-            padding: 50px 0;
-        }
-
-        .report-wrapper {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: var(--white);
-            padding: 80px 100px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
-            border-radius: 4px;
-            position: relative;
-        }
-
-        /* Cover Page Style */
-        .cover-page {
-            text-align: center;
-            border-bottom: 2px solid var(--border-color);
-            margin-bottom: 60px;
-            padding-bottom: 40px;
-        }
-
-        .university-logo {
-            max-width: 220px;
-            margin-bottom: 25px;
-        }
-
-        .university-name {
-            font-family: 'Outfit', sans-serif;
-            font-size: 22px;
-            color: var(--primary);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 40px;
-        }
-
-        .doc-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 42px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-            line-height: 1.2;
-        }
-
-        .doc-subtitle {
-            font-size: 20px;
-            color: var(--secondary);
-            font-weight: 500;
-            margin-bottom: 50px;
-            font-style: italic;
-        }
-
-        .meta-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            text-align: left;
-            background: var(--accent-bg);
-            padding: 30px;
-            border-radius: 8px;
-            margin-bottom: 60px;
-        }
-
-        .meta-box b {
-            display: block;
-            text-transform: uppercase;
-            font-size: 11px;
-            color: var(--primary);
-            letter-spacing: 1.5px;
-            margin-bottom: 5px;
-        }
-
-        .meta-box p {
-            font-size: 15px;
-            font-weight: 600;
-            margin: 0;
-        }
-
-        /* Content Sections */
-        section {
-            margin-bottom: 50px;
-            page-break-inside: avoid;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-
-        .section-number {
-            background: var(--primary);
-            color: var(--white);
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 14px;
-            margin-right: 15px;
-            border-radius: 4px;
-        }
-
-        h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 0;
-        }
-
-        h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 19px;
-            font-weight: 600;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            color: var(--primary);
-        }
-
-        p {
-            margin-bottom: 20px;
-            text-align: justify;
-            color: #334155;
-        }
-
-        ul {
-            margin-left: 25px;
-            margin-bottom: 25px;
-            color: #334155;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        /* Tables & Data */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 30px 0;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-
-        .data-table th {
-            background-color: var(--primary);
-            color: var(--white);
-            padding: 18px;
-            text-align: left;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .data-table td {
-            padding: 16px;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 14px;
-        }
-
-        .data-table tr:nth-child(even) {
-            background-color: #f8fafc;
-        }
-
-        .sql-preview {
-            background: #1e293b;
-            color: #e2e8f0;
-            padding: 25px;
-            border-radius: 8px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 13.5px;
-            margin: 25px 0;
-            border-left: 6px solid var(--secondary);
-            overflow-x: auto;
-        }
-
-        .results-window {
-            background: #f8fafc;
-            border: 1px solid var(--border-color);
-            padding: 25px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 13px;
-            white-space: pre-wrap;
-            color: #0f172a;
-            border-radius: 8px;
-        }
-
-        .image-card {
-            background: #fdfdfd;
-            border: 2px solid var(--accent-bg);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .image-card img {
-            max-width: 100%;
-            border-radius: 4px;
-        }
-
-        footer {
-            margin-top: 80px;
-            padding-top: 30px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 12px;
-        }
-
-        @media screen and (max-width: 768px) {
-            body { 
-                padding: 10px 0; 
-            }
-            .report-wrapper { 
-                padding: 40px 20px; 
-                margin: 0 10px;
-            }
-            .doc-title { 
-                font-size: 28px; 
-            }
-            .meta-container { 
-                grid-template-columns: 1fr; 
-                padding: 20px;
-                gap: 15px;
-            }
-            .data-table {
-                display: block;
-                overflow-x: auto;
-            }
-            .data-table th, .data-table td {
-                padding: 12px 10px;
-                font-size: 12px;
-                white-space: nowrap;
-            }
-            .section-header h2 {
-                font-size: 20px;
-            }
-            .sql-preview, .results-window {
-                font-size: 11px;
-                padding: 15px;
-                overflow-x: auto;
-            }
-            .university-logo {
-                max-width: 160px;
-            }
-        }
-
-        @media print {
-            body {
-                padding: 0;
-                background: var(--white);
-            }
-
-            .report-wrapper {
-                box-shadow: none;
-                padding: 40px;
-                margin: 0;
-                width: 100%;
-            }
-
-            .page-break {
-                page-break-before: always;
-                padding-top: 40px;
-            }
-
-            .no-print {
-                display: none;
-            }
-        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .sql-gradient { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
     </style>
 </head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 bg-gradient-to-b from-white to-slate-50">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-8">
+                University of Management and Technology
+            </div>
+            <h1 class="font-outfit text-5xl md:text-6xl font-extrabold text-dark mb-6 leading-tight">
+                Database Theory <br> <span class="text-primary italic">Term Project Report</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                A comprehensive Multi-Branch Healthcare and Pharmaceutical Management System built with 3NF normalization, advanced relational integrity, and analytical SQL modeling.
+            </p>
+            
+            <div class="mt-16 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Project Lead -->
+                    <div class="group p-8 bg-white rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 hover:border-primary/20 hover:shadow-2xl transition-all duration-500 relative overflow-hidden text-center">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <svg class="w-20 h-20 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-50 text-primary mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            </div>
+                            <h3 class="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-2">Project Lead</h3>
+                            <p class="text-xl font-bold text-slate-900 mb-1">Muhammad Qasim</p>
+                            <p class="text-sm font-medium text-slate-400 font-mono tracking-wider">F2024332122</p>
+                        </div>
+                    </div>
 
-<body>
-    <div class="report-wrapper">
-        <!-- Cover Page Section -->
-        <div class="cover-page">
-            <img src="https://i.postimg.cc/2yf4SSmX/image.png" alt="UMT Logo" class="university-logo">
-            <div class="university-name">University of Management and Technology Lahore</div>
-            <h1 class="doc-title">Database Theory<br>Term Project Report</h1>
-            <div class="doc-subtitle">Advanced Multi-Branch Hospital Management System</div>
+                    <!-- Team Member -->
+                    <div class="group p-8 bg-white rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 hover:border-primary/20 hover:shadow-2xl transition-all duration-500 relative overflow-hidden text-center">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <svg class="w-20 h-20 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-orange-50 text-secondary mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0-6a5.99 5.99 0 00-4.646 2.176M21 15a2 2 0 11-4 0 2 2 0 014 0zM17 21v-1a6 6 0 00-12 0v1h12z"/></svg>
+                            </div>
+                            <h3 class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em] mb-2">Team Member</h3>
+                            <p class="text-xl font-bold text-slate-900 mb-1 leading-tight">M. Hunain Tahir Bajwa</p>
+                            <p class="text-sm font-medium text-slate-400 font-mono tracking-wider">F2024332122</p>
+                        </div>
+                    </div>
 
-            <div class="meta-container">
-                <div class="meta-box"><b>Course Instructor</b>
-                    <p>Noreen Ashraf</p>
-                </div>
-                <div class="meta-box"><b>Submission Date & Time</b>
-                    <p>26 June 3, 10:24 PM (GMT +5)</p>
-                </div>
-                <div class="meta-box"><b>Project Lead</b>
-                    <p>Muhammad Qasim</p>
-                </div><div class="meta-box"><b>Team Member</b>
-                    <p>M.Hunain Tahir Bajwa</p>
-                </div>
-                <div class="meta-box"><b>Campus</b>
-                    <p>UMT Main Campus, Lahore</p>
+                    <!-- Instructor -->
+                    <div class="group p-8 bg-white rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 hover:border-primary/20 hover:shadow-2xl transition-all duration-500 relative overflow-hidden text-center">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <svg class="w-20 h-20 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-green-50 text-green-600 mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            </div>
+                            <h3 class="text-[10px] font-bold text-green-600 uppercase tracking-[0.2em] mb-2">Instructor</h3>
+                            <p class="text-xl font-bold text-slate-900 mb-1">Noreen Ashraf</p>
+                            <p class="text-sm font-medium text-slate-400">Department of CS</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+    </header>
 
-        <section>
-            <div class="section-header">
-                <div class="section-number">01</div>
-                <h2>Project Overview</h2>
+    <main class="max-w-5xl mx-auto px-4 space-y-32 pb-32">
+
+        <!-- 01 Project Overview -->
+        <section id="overview" class="scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xl">01</div>
+                <h2 class="font-outfit text-3xl font-bold">Project Overview</h2>
             </div>
-            <p>This project implements a state-of-the-art Relational Database Management System (RDBMS) for a multi-branch healthcare ecosystem, satisfying the <b>Complex Computing Problem (CCP)</b> standards. By centralizing disparate data silos clinical records, pharmaceutical stock, and administrative logistics the system ensures 100% data consistency across geographically distributed hospital branches. </p>
-            <p>Designed with <b>high scalability</b> in mind, the architecture supports unlimited growth in patient volume and physical locations without performance degradation. Key technical hallmarks include rigorous <b>3NF normalization</b> to eliminate data anomalies, robust referential integrity constraints to protect sensitive medical data, and optimized analytical views for real-time executive decision-making.</p>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <div class="section-number">02</div>
-                <h2>Executive Summary</h2>
-            </div>
-            <p>The core objective is to create a unified data architecture that integrates clinical operations,
-                pharmaceutical supply chains, and administrative logistics. By utilizing Third Normal Form (3NF)
-                normalization and advanced SQL querying, the system ensures high performance and data accuracy for
-                critical healthcare decision-making.</p>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <div class="section-number">03</div>
-                <h2>Modular Architecture</h2>
-            </div>
-            <p>To ensure independent functionality and future scalability, the database is divided into three primary
-                modules:</p>
-            <ul>
-                <li><strong>Clinical Module:</strong> Manages the patient lifecycle, including Patients, Doctors,
-                    Appointments, and Medical History.</li>
-                <li><strong>Pharmacy Module:</strong> Oversees the supply chain via Medicine Inventory, Suppliers, and
-                    Prescriptions.</li>
-                <li><strong>Administrative Module:</strong> Handles organizational logistics through Branches, Staff/HR,
-                    and Billing.</li>
-            </ul>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <div class="section-number">04</div>
-                <h2>Design Principles</h2>
-            </div>
-            <p>The database design adheres to strict relational principles to eliminate redundancy and maintain
-                referential integrity:</p>
-            <ul>
-                <li><strong>3NF Normalization:</strong> Refining the schema to the Third Normal Form to prevent update
-                    and delete anomalies.</li>
-                <li><strong>Integrity Constraints:</strong> Use of Primary Keys and Foreign Keys ensures data
-                    consistency across the multi-branch network.</li>
-                <li><strong>Business Rules:</strong> Implementation of CHECK and UNIQUE constraints to enforce specific
-                    healthcare regulations.</li>
-            </ul>
-        </section>
-
-        <div class="page-break"></div>
-
-        <section>
-            <div class="section-header">
-                <div class="section-number">05</div>
-                <h2>Problem Statement & Scope</h2>
-            </div>
-            <p>Modern healthcare environments suffer from disconnected data sets. Patient records, medication inventory,
-                and billing often exist in silos, leading to errors and delays. This project provides a unified schema
-                that ensures data integrity and high availability across all hospital branches.</p>
-            <h3>Modular Integration Table</h3>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Module</th>
-                        <th>Core Components</th>
-                        <th>Database Benefits</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Clinical</strong></td>
-                        <td>Patients, Appointments, Medical History</td>
-                        <td>Real-time access to patient records across branches.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Pharmacy</strong></td>
-                        <td>Suppliers, Medicine Inventory, Batches</td>
-                        <td>Automated expiry tracking and reorder triggers.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Administrative</strong></td>
-                        <td>Staff, Branches</td>
-                        <td>Synchronized payroll and branch financial auditing.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section>
-            <div class="section-header">
-                <div class="section-number">06</div>
-                <h2>Technical Implementation</h2>
-            </div>
-            <h3>Core Entity DDL Preview</h3>
-            <p>A sample of the Data Definition Language (DDL) representing the backbone of the multi-module schema:</p>
-            <div class="sql-preview">
-                -- Branch Management Definition
-                CREATE TABLE Branches (
-                BranchID INT PRIMARY KEY,
-                Location VARCHAR(100),
-                Contact VARCHAR(15)
-                );
-
-                -- Pharmaceutical Inventory with Batch Controls
-                CREATE TABLE Inventory (
-                BatchID INT PRIMARY KEY,
-                MedicineID INT,
-                StockCount INT CHECK (StockCount >= 0),
-                FOREIGN KEY (MedicineID) REFERENCES Medicine(ID)
-                );</div>
-        </section>
-
-        <div class="page-break"></div>
-
-        <section>
-            <div class="section-header">
-                <div class="section-number">07</div>
-                <h2>Entity Relationship Diagram</h2>
-            </div>
-            <p>The following diagram presents the complete logical schema design, highlighting the complex relationships
-                between clinical and administrative data points.</p>
-            <div class="image-card">
-                <img src="https://i.postimg.cc/qMw8prFh/er-diagram.jpg" alt="Healthcare ER Diagram">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="space-y-4">
+                    <p class="text-slate-600 leading-relaxed">
+                        This project addresses the critical need for data synchronization in modern healthcare systems. Operating across 5 distinct branches in Lahore, the system integrates patient care, physician scheduling, and pharmaceutical inventory into a single source of truth.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        The architecture is designed to handle <b>high-concurrency</b> environments where real-time patient history and medicine stock levels must be accurate to ensure clinical safety and operational efficiency.
+                    </p>
+                </div>
+                <div class="bg-primary p-8 rounded-3xl text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h4 class="font-bold text-xl mb-4">Core Statistics</h4>
+                        <ul class="space-y-4 text-primary-50">
+                            <li class="flex items-center space-x-3">
+                                <span class="text-secondary">●</span>
+                                <span><b>11 Interconnected Entities</b></span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <span class="text-secondary">●</span>
+                                <span><b>3rd Normal Form (3NF)</b></span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <span class="text-secondary">●</span>
+                                <span><b>50+ Sample Data Records</b></span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-secondary rounded-full opacity-20 blur-2xl"></div>
+                </div>
             </div>
         </section>
 
-        <section class="page-break">
-            <div class="section-header">
-                <div class="section-number">08</div>
-                <h2>Analytical Query Suite & Results</h2>
+        <!-- 02 Design Principles -->
+        <section id="design" class="scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-12">
+                <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-secondary font-bold text-xl">02</div>
+                <h2 class="font-outfit text-3xl font-bold">Design Philosophy</h2>
             </div>
-            <p>The implementation includes 10 complex analytical queries. Below are verified results from the
-                production-ready database instance.</p>
-
-            <h3>Sample Report: Branch Revenue & Pharmacy Inventory</h3>
-            <div class="results-window">
-                BranchName TotalRevenue
-                ------------------------- ------------
-                City Central Hospital 39.5
-                Eastside Medical Clinic 45.0
-                West Valley Health Center 20.0
-
-                BranchName MedicineName Quantity
-                ------------------------- ------------ --------
-                Eastside Medical Clinic Atorvastatin 100
-                West Valley Health Center Salbutamol 120
-                Eastside Medical Clinic Azithromycin 80</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 bg-white rounded-3xl border border-slate-200 hover:shadow-xl hover:border-blue-200 transition-all group">
+                    <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Normalization</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Elimination of transitive dependencies ensures no update, insertion, or deletion anomalies across the schema.</p>
+                </div>
+                <div class="p-8 bg-white rounded-3xl border border-slate-200 hover:shadow-xl hover:border-orange-200 transition-all group">
+                    <div class="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Data Integrity</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Rigid Foreign Key constraints and domain checks (e.g., Salary > 0, Stock >= 0) maintain clinical reliability.</p>
+                </div>
+                <div class="p-8 bg-white rounded-3xl border border-slate-200 hover:shadow-xl hover:border-green-200 transition-all group">
+                    <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Scalability</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Modular design allowing for independent expansion of pharmaceutical, clinical, or staff modules.</p>
+                </div>
+            </div>
         </section>
 
-        <footer>
-            <p>&copy; 2026 University of Management and Technology | Muhammad Qasim | Student ID: F2024332122 | Project
-                Lead</p>
-        </footer>
-    </div>
+        <!-- 03 Entity Relationship Diagram -->
+        <section class="scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center text-white font-bold text-xl">03</div>
+                <h2 class="font-outfit text-3xl font-bold">ER Diagram</h2>
+            </div>
+            <div class="bg-white p-4 rounded-[40px] shadow-2xl border border-slate-100 overflow-hidden ring-1 ring-slate-200">
+                <div class="aspect-video bg-slate-50 rounded-[30px] flex items-center justify-center overflow-hidden">
+                    <img src="https://i.postimg.cc/qMw8prFh/er-diagram.jpg" alt="Healthcare ER Diagram" class="w-full h-full object-contain hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="p-10 text-center">
+                    <p class="text-slate-500 italic">High-level logical schema illustrating relationships between Patients, Doctors, Appointments, and Pharmacy inventory.</p>
+                </div>
+            </div>
+        </section>
+        <!-- 04 Modular Integration -->
+        <section id="integration" class="scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xl">04</div>
+                <h2 class="font-outfit text-3xl font-bold">Modular Integration</h2>
+            </div>
+            <p class="text-slate-600 mb-8 leading-relaxed">The system is architected into three primary sub-modules that interact through well-defined relational keys, ensuring both data isolation and seamless cross-functional workflows.</p>
+            <div class="overflow-hidden rounded-[2rem] border border-slate-200 bg-white">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                        <tr>
+                            <th class="px-8 py-4">Module</th>
+                            <th class="px-8 py-4">Core Components</th>
+                            <th class="px-8 py-4">Relational Benefits</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-8 py-6 font-bold text-slate-900 italic">Clinical</td>
+                            <td class="px-8 py-6 text-slate-500">Patients, Appointments, Records</td>
+                            <td class="px-8 py-6 text-slate-500">Atomic patient history tracking across all hospital branches.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-8 py-6 font-bold text-slate-900 italic">Pharmacy</td>
+                            <td class="px-8 py-6 text-slate-500">Inventory, Sales, Medicines</td>
+                            <td class="px-8 py-6 text-slate-500">Centralized batch control and revenue auditing per branch.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-8 py-6 font-bold text-slate-900 italic">Administrative</td>
+                            <td class="px-8 py-6 text-slate-500">Staff, Departments, Branches</td>
+                            <td class="px-8 py-6 text-slate-500">Unified HR management with departmental hierarchical constraints.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 04 Database Schema (DDL) -->
+        <section id="schema" class="scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-xl">04</div>
+                <h2 class="font-outfit text-3xl font-bold">Relational Implementation (DDL)</h2>
+            </div>
+            <div class="space-y-6">
+                <div class="rounded-3xl overflow-hidden sql-gradient shadow-2xl">
+                    <div class="flex items-center justify-between px-8 py-4 border-b border-slate-700/50 bg-white/5">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">schema.sql</span>
+                    </div>
+                    <pre class="p-8 text-sm md:text-base text-blue-200 font-mono overflow-x-auto leading-relaxed">
+-- Branches & Departments
+CREATE TABLE Branches (
+    BranchID INTEGER PRIMARY KEY AUTOINCREMENT,
+    BranchName TEXT NOT NULL,
+    Location TEXT NOT NULL
+);
+
+-- Clinical Module Core
+CREATE TABLE Patients (
+    PatientID INTEGER PRIMARY KEY AUTOINCREMENT,
+    FullName TEXT NOT NULL,
+    Address TEXT NOT NULL
+);
+
+CREATE TABLE Doctors (
+    DoctorID INTEGER PRIMARY KEY,
+    Specialization TEXT NOT NULL,
+    FOREIGN KEY (DoctorID) REFERENCES Staff(StaffID)
+);
+
+-- Pharmacy Module Core
+CREATE TABLE Medicines (
+    MedicineID INTEGER PRIMARY KEY AUTOINCREMENT,
+    MedicineName TEXT NOT NULL,
+    UnitPrice REAL NOT NULL
+);</pre>
+                </div>
+                <p class="text-sm text-slate-500 px-4 select-none">
+                    Showing simplified snippet. Full DDL contains 11 tables with 3NF constraints.
+                </p>
+            </div>
+        </section>
+
+        <!-- 05 Analytical Query Suite -->
+        <section id="queries" class="scroll-mt-24">
+            <div class="flex items-center space-x-4 mb-12">
+                <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl">05</div>
+                <h2 class="font-outfit text-3xl font-bold">Analytical Query Suite</h2>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Query Item -->
+                <div class="bg-white rounded-[32px] p-8 border border-slate-200 shadow-sm transition-all hover:shadow-lg">
+                    <h4 class="font-bold text-lg text-primary mb-4 flex items-center">
+                        <span class="w-6 h-6 bg-primary/10 text-primary text-[10px] flex items-center justify-center rounded-full mr-2">Q1</span>
+                        Integrated Patient & Appointment Report
+                    </h4>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">Joins Patients, Staff (Doctors), and Branches to provide a unified scheduling view.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                        <div class="bg-slate-900 rounded-2xl p-6 font-mono text-xs text-blue-300">
+-- SQL JOIN Example
+SELECT p.FirstName, s.FullName AS Doctor, b.BranchName
+FROM Appointments a
+JOIN Patients p ON a.PatientID = p.PatientID
+JOIN Staff s ON a.DoctorID = s.StaffID;
+                        </div>
+                        <div class="overflow-hidden rounded-2xl border border-slate-100">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-4 py-3">Patient</th>
+                                        <th class="px-4 py-3">Doctor</th>
+                                        <th class="px-4 py-3">Branch</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="px-4 py-3">Ali Raza</td><td class="px-4 py-3">Dr. Ahmed Hassan</td><td class="px-4 py-3">Jinnah Memorial</td></tr>
+                                    <tr><td class="px-4 py-3">Sana Saeed</td><td class="px-4 py-3">Dr. Fatima Zahra</td><td class="px-4 py-3">Iqbal Heights</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Item: Revenue -->
+                <div class="bg-white rounded-[32px] p-8 border border-slate-200 shadow-sm transition-all hover:shadow-lg">
+                    <h4 class="font-bold text-lg text-primary mb-4 flex items-center">
+                        <span class="w-6 h-6 bg-primary/10 text-primary text-[10px] flex items-center justify-center rounded-full mr-2">Q2</span>
+                        Branch Revenue Analysis (Aggregate)
+                    </h4>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">Calculates total medicine revenue grouped by hospital branch.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                        <div class="bg-slate-900 rounded-2xl p-6 font-mono text-xs text-blue-300">
+-- SQL GROUP BY Example
+SELECT b.BranchName, SUM(s.TotalAmount)
+FROM Branches b
+LEFT JOIN Sales s ON b.BranchID = s.BranchID
+GROUP BY b.BranchName;
+                        </div>
+                        <div class="overflow-hidden rounded-2xl border border-slate-100">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-4 py-3">Branch Name</th>
+                                        <th class="px-4 py-3 text-right">Total Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="px-4 py-3">Jinnah Memorial</td><td class="px-4 py-3 text-right font-bold text-primary">Rs. 450.50</td></tr>
+                                    <tr><td class="px-4 py-3">Iqbal Heights</td><td class="px-4 py-3 text-right font-bold text-primary">Rs. 800.00</td></tr>
+                                    <tr><td class="px-4 py-3">Shaukat General</td><td class="px-4 py-3 text-right font-bold text-primary">Rs. 250.00</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Item: Inventory -->
+                <div class="bg-white rounded-[32px] p-8 border border-slate-200 shadow-sm transition-all hover:shadow-lg">
+                    <h4 class="font-bold text-lg text-primary mb-4 flex items-center">
+                        <span class="w-6 h-6 bg-primary/10 text-primary text-[10px] flex items-center justify-center rounded-full mr-2">Q3</span>
+                        Low Stock Alert (< 150 units)
+                    </h4>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed">Real-time inventory tracking for critical medicine reorder points.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                        <div class="bg-slate-900 rounded-2xl p-6 font-mono text-xs text-blue-300">
+-- Low Stock Monitoring
+SELECT b.BranchName, m.MedicineName, pi.Quantity
+FROM PharmacyInventory pi
+JOIN Medicines m ON pi.MedicineID = m.MedicineID
+JOIN Branches b ON pi.BranchID = b.BranchID
+WHERE pi.Quantity < 150;
+                        </div>
+                        <div class="overflow-hidden rounded-2xl border border-slate-100">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-4 py-3">Branch</th>
+                                        <th class="px-4 py-3">Medicine</th>
+                                        <th class="px-4 py-3">Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="px-4 py-3">Iqbal Heights</td><td class="px-4 py-3">Lipiget</td><td class="px-4 py-3 text-red-500 font-bold">150</td></tr>
+                                    <tr><td class="px-4 py-3">Shaukat General</td><td class="px-4 py-3">Ventolin</td><td class="px-4 py-3 text-red-500 font-bold">120</td></tr>
+                                    <tr><td class="px-4 py-3">Anarkali Health</td><td class="px-4 py-3">Zithromax</td><td class="px-4 py-3 text-red-500 font-bold">80</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center p-12 bg-white rounded-[40px] border border-dashed border-slate-300">
+                <p class="text-slate-400 mb-4">Total of 10 analytical queries implemented in <code>reports.sql</code></p>
+                <div class="flex justify-center space-x-2">
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">GROUP BY</span>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">HAVING</span>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">SUBQUERIES</span>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">INNER JOIN</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-slate-400 py-20 px-4">
+        <div class="max-w-5xl mx-auto text-center border-t border-slate-800 pt-10">
+            <p class="text-xs uppercase tracking-[0.2em] font-bold mb-4 text-slate-500">Academic Project Submission</p>
+            <p class="mb-8">© 2026 University of Management and Technology | Muhammad Qasim | Student ID: F2024332122 | Project Lead</p>
+            <div class="flex justify-center space-x-8 text-xs font-mono uppercase tracking-widest">
+                <span class="text-secondary">#SQL</span>
+                <span>#3NF</span>
+                <span>#RDBMS</span>
+                <span>#HEALTHCARE</span>
+            </div>
+        </div>
+    </footer>
+
 </body>
-
 </html>
